@@ -1,246 +1,173 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#e8f1ed" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Suivi Frigorifique - Maintenance</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <style>
-    body { background-color: #f6faf8; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    .card-sage { background-color: #e8f1ed; border: 1px solid #cde0d7; transition: all 0.15s ease; }
-    .card-sage:active { transform: scale(0.98); background-color: #dcebe4; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#e8f1ed">
+<title>Suivi Frigorifique</title>
+<script src="https://jsdelivr.net"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#f6faf8;color:#1e293b;padding-bottom:70px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #d1fae5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.h-left{display:flex;align-items:center;gap:10px}
+.btn-back{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+.h-title{font-weight:700;font-size:16px;color:#022c22}
+.h-sub{font-size:11px;color:#047857;font-weight:600}
+.h-right{display:flex;align-items:center;gap:6px}
+.badge{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.b-on{background:#d1fae5;color:#065f46}
+.b-off{background:#fef3c7;color:#92400e}
+.b-sync{background:#fde68a;color:#92400e;border:1px solid #f59e0b;cursor:pointer}
+.b-role{background:#f8fafc;border:1px solid #cbd5e1;color:#334155;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.b-adm{background:#d1fae5;border:1px solid #34d399;color:#064e3b}
+main{max-width:720px;margin:0 auto;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid-2{grid-template-columns:1fr}}
+.card{background:#e8f1ed;border:1px solid #cde0d7;border-radius:16px;padding:22px 16px;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card:active{transform:scale(.98);background:#dcebe4}
+.card-ico{font-size:28px;margin-bottom:6px;display:block}
+.card-t{font-weight:700;font-size:16px;color:#022c22;display:block}
+.card-s{font-size:12px;color:#047857;margin-top:3px;display:block}
+.box{background:#fff;border:1px solid #cde0d7;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.row-item{background:#e8f1ed;border:1px solid #cde0d7;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.btn-green{background:#047857;color:#fff}
+.btn-red{background:#dc2626;color:#fff}
+.btn-dark{background:#1e293b;color:#fff}
+.btn-sm{padding:8px 12px;font-size:12px;border-radius:8px;border:1px solid #cde0d7;background:#ecfdf5;color:#065f46;font-weight:700;cursor:pointer}
+.btn-tab-on{background:#047857;color:#fff;border-color:#047857}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-top:4px;background:#fff}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-top:10px}
+.radio-grp{display:flex;gap:8px;margin-top:6px}
+.radio-grp label{flex:1;margin:0;padding:10px 6px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;background:#f8fafc;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.radio-grp input{width:auto;margin:0}
+.tag{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
+.tag-pos{background:#e0f2fe;color:#075985}
+.tag-neg{background:#e0e7ff;color:#3730a3}
+.tag-c{background:#d1fae5;color:#065f46}
+.tag-nc{background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:11px;border-radius:10px;overflow:hidden}
+th{background:#065f46;color:#fff;padding:8px;text-align:left}
+td{padding:8px;border-bottom:1px solid #e2e8f0}
+footer{position:fixed;bottom:0;inset-x:0;background:#fff;border-top:1px solid #d1fae5;padding:10px 16px;display:flex;justify-content:space-between;font-size:12px;z-index:30}
+.hidden{display:none!important}
+</style>
 </head>
-<body class="text-slate-800 pb-20">
-
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-100 px-4 py-3 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-2">
-      <button id="btn-back" onclick="goHome()" class="hidden p-2 rounded-lg bg-emerald-50 text-emerald-800 font-bold">←</button>
-      <div>
-        <h1 class="font-bold text-emerald-950 text-base leading-tight">Suivi Frigorifique</h1>
-        <p class="text-[11px] text-emerald-700 font-medium">تتبع الغرف الباردة</p>
-      </div>
+<body>
+<header>
+  <div class="h-left">
+    <button id="btn-back" class="btn-back hidden" onclick="goHome()">←</button>
+    <div>
+      <div class="h-title">Suivi Frigorifique</div>
+      <div class="h-sub">تتبع الغرف الباردة</div>
     </div>
-
-    <div class="flex items-center gap-2">
-      <span id="net-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 bg-emerald-100 text-emerald-800">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> En ligne
-      </span>
-      <button id="sync-btn" onclick="syncOfflineQueue()" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
-        ⏳ <span id="queue-count">0</span>
-      </button>
-      <button id="role-btn" onclick="toggleAdmin()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700">
-        👤 Tech
-      </button>
-    </div>
-  </header>
-
-  <main id="app" class="max-w-3xl mx-auto p-4">
-    <div id="loading" class="text-center py-12 text-emerald-700 font-medium">Chargement des données... / جاري التحميل...</div>
-  </main>
-
-  <footer class="fixed bottom-0 inset-x-0 bg-white border-t border-emerald-100 px-4 py-2.5 flex items-center justify-between text-xs z-30">
-    <div class="flex items-center gap-1.5 text-emerald-700 font-semibold">
-      <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Suivi en temps réel
-    </div>
-    <div id="progress-text" class="font-bold text-slate-600">R1-ER-022</div>
-  </footer>
-
+  </div>
+  <div class="h-right">
+    <span id="net-badge" class="badge b-on">● En ligne</span>
+    <button id="sync-btn" class="badge b-sync hidden" onclick="syncOfflineQueue()">⏳ <span id="queue-count">0</span></button>
+    <button id="role-btn" class="b-role" onclick="toggleAdmin()">👤 Tech</button>
+  </div>
+</header>
+<main id="app"><div style="text-align:center;padding:40px;color:#047857;font-weight:700">Chargement... / جاري التحميل...</div></main>
+<footer>
+  <div style="color:#047857;font-weight:700">● Suivi en temps réel</div>
+  <div id="progress-text" style="font-weight:700;color:#475569">R1-ER-022</div>
+</footer>
 <script>
 const SUPABASE_URL = 'https://supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Wv8roLrweFc7_XVWpovXWQ_WsNc8Y0C';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let state = {
-  view: 'home',
-  isAdmin: false,
-  zones: [],
-  chambres: [],
-  techniciens: [],
-  relevesToday: [],
-  pannes: [],
-  selectedZone: null,
-  selectedChambre: null,
-  activeRonde: 'T1',
-  zoneTechs: {},
-  photoFile: null
-};
-
-const QUEUE_KEY = 'frigo_offline_queue_v1';
-const CACHE_KEY = 'frigo_master_cache_v1';
+let state = { view:'home', isAdmin:false, zones:[], chambres:[], techniciens:[], relevesToday:[], pannes:[], selectedZone:null, selectedChambre:null, activeRonde:'T1', zoneTechs:{}, photoFile:null };
+const QUEUE_KEY = 'frigo_queue_v4', CACHE_KEY = 'frigo_cache_v4';
 
 async function init() {
-  updateNetworkUI();
-  window.addEventListener('online', () => { updateNetworkUI(); syncOfflineQueue(); });
-  window.addEventListener('offline', updateNetworkUI);
-  await loadMasterData();
+  updateNet();
+  window.addEventListener('online', () => { updateNet(); syncOfflineQueue(); });
+  window.addEventListener('offline', updateNet);
+  await loadData();
   render();
 }
 
-function updateNetworkUI() {
-  const badge = document.getElementById('net-badge');
-  const queue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  const syncBtn = document.getElementById('sync-btn');
-
-  if (navigator.onLine) {
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 bg-emerald-100 text-emerald-800';
-    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> En ligne';
-  } else {
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 bg-amber-100 text-amber-800';
-    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Hors ligne';
-  }
-
-  if (queue.length > 0) {
-    syncBtn.classList.remove('hidden');
-    document.getElementById('queue-count').innerText = queue.length;
-  } else {
-    syncBtn.classList.add('hidden');
-  }
+function updateNet() {
+  const b = document.getElementById('net-badge'), q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'), sb = document.getElementById('sync-btn');
+  if (navigator.onLine) { b.className = 'badge b-on'; b.innerText = '● En ligne'; }
+  else { b.className = 'badge b-off'; b.innerText = '● Hors ligne'; }
+  if (q.length > 0) { sb.classList.remove('hidden'); document.getElementById('queue-count').innerText = q.length; }
+  else sb.classList.add('hidden');
 }
 
-async function loadMasterData() {
+async function loadData() {
   const today = new Date().toISOString().split('T')[0];
   if (navigator.onLine) {
     try {
-      const [zRes, cRes, tRes, rRes, pRes] = await Promise.all([
+      const [z, c, t, r, p] = await Promise.all([
         db.from('zones').select('*').eq('actif', true).order('nom'),
         db.from('chambres_froides').select('*').eq('actif', true).order('nom'),
         db.from('techniciens').select('*').eq('actif', true).order('nom_complet'),
         db.from('releves').select('*').eq('date_releve', today),
-        db.from('pannes').select('*, chambres_froides(nom, zones(nom))').order('created_at', { ascending: false }).limit(30)
+        db.from('pannes').select('*, chambres_froides(nom, zones(nom))').order('created_at', { ascending: false }).limit(25)
       ]);
-      if (zRes.data) state.zones = zRes.data;
-      if (cRes.data) state.chambres = cRes.data;
-      if (tRes.data) state.techniciens = tRes.data;
-      if (rRes.data) state.relevesToday = rRes.data;
-      if (pRes.data) state.pannes = pRes.data;
-
-      localStorage.setItem(CACHE_KEY, JSON.stringify({
-        zones: state.zones, chambres: state.chambres, techniciens: state.techniciens, relevesToday: state.relevesToday
-      }));
+      if (z.data) state.zones = z.data;
+      if (c.data) state.chambres = c.data;
+      if (t.data) state.techniciens = t.data;
+      if (r.data) state.relevesToday = r.data;
+      if (p.data) state.pannes = p.data;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ zones: state.zones, chambres: state.chambres, techniciens: state.techniciens, relevesToday: state.relevesToday }));
     } catch (e) { console.error(e); }
   } else {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
-    state.zones = cached.zones || [];
-    state.chambres = cached.chambres || [];
-    state.techniciens = cached.techniciens || [];
-    state.relevesToday = cached.relevesToday || [];
+    const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+    state.zones = cache.zones || []; state.chambres = cache.chambres || []; state.techniciens = cache.techniciens || []; state.relevesToday = cache.relevesToday || [];
   }
 }
 
-function navigate(view) {
-  state.view = view;
-  document.getElementById('btn-back').classList.toggle('hidden', view === 'home');
-  render();
-}
-
-function goHome() {
-  if (state.view === 'fiche') navigate('zone_detail');
-  else if (state.view === 'zone_detail') navigate('zones');
-  else navigate('home');
-}
+function nav(v) { state.view = v; document.getElementById('btn-back').classList.toggle('hidden', v === 'home'); render(); }
+function goHome() { if (state.view === 'fiche') nav('zone_detail'); else if (state.view === 'zone_detail') nav('zones'); else nav('home'); }
 
 function toggleAdmin() {
+  const btn = document.getElementById('role-btn');
   if (state.isAdmin) {
-    state.isAdmin = false;
-    document.getElementById('role-btn').innerHTML = '👤 Tech';
-    document.getElementById('role-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700';
-    if (state.view === 'admin') navigate('home'); else render();
+    state.isAdmin = false; btn.innerText = '👤 Tech'; btn.className = 'b-role';
+    if (state.view === 'admin') nav('home'); else render();
   } else {
-    const pin = prompt('Entrez le code PIN Admin (par défaut: 1234) :');
-    if (pin === '1234') {
-      state.isAdmin = true;
-      document.getElementById('role-btn').innerHTML = '🛡️ Admin';
-      document.getElementById('role-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-400 bg-emerald-100 text-emerald-900';
-      render();
-    } else if (pin !== null) {
-      alert('Code PIN incorrect.');
-    }
+    const pin = prompt('Code PIN Admin (1234) :');
+    if (pin === '1234') { state.isAdmin = true; btn.innerText = '🛡️ Admin'; btn.className = 'b-role b-adm'; render(); }
+    else if (pin !== null) alert('Code incorrect');
   }
 }
 
-function compressPhoto(file, chambreNom, ronde) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.src = URL.createObjectURL(file);
+function compressImg(file, title, ronde) {
+  return new Promise(res => {
+    const img = new Image(); img.src = URL.createObjectURL(file);
     img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const MAX_W = 800;
-      const scale = MAX_W / img.width;
-      canvas.width = MAX_W;
-      canvas.height = img.height * scale;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      const now = new Date();
-      const stamp = `${chambreNom} | ${ronde} | ${now.toLocaleDateString('fr-FR')} ${now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}`;
-      ctx.fillStyle = 'rgba(0,0,0,0.65)';
-      ctx.fillRect(0, canvas.height - 34, canvas.width, 34);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.fillText(stamp, 10, canvas.height - 12);
-
-      const base64 = canvas.toDataURL('image/jpeg', 0.60);
-      URL.revokeObjectURL(img.src);
-      resolve(base64);
+      const c = document.createElement('canvas'), w = 800, s = w / img.width;
+      c.width = w; c.height = img.height * s;
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+      const d = new Date(), txt = `${title} | ${ronde} | ${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;
+      ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(0, c.height - 32, c.width, 32);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(txt, 10, c.height - 11);
+      const b64 = c.toDataURL('image/jpeg', 0.6); URL.revokeObjectURL(img.src); res(b64);
     };
   });
 }
 
-function base64ToBlob(base64) {
-  const parts = base64.split(';base64,');
-  const raw = window.atob(parts[1]);
-  const arr = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; ++i) arr[i] = raw.charCodeAt(i);
+function b64ToBlob(b64) {
+  const raw = atob(b64.split(',')[1]), arr = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
   return new Blob([arr], { type: 'image/jpeg' });
 }
 
-async function submitReleve(e) {
+async function saveReleve(e) {
   e.preventDefault();
-  const c = state.selectedChambre;
-  const techKey = `${state.selectedZone.id}_${state.activeRonde}`;
-  const tech = state.zoneTechs[techKey];
-  if (!tech) return alert('Veuillez sélectionner le technicien pour cette zone et cette ronde.');
-  if (!state.photoFile) return alert('La photo de l’afficheur est obligatoire.');
-
-  const btn = document.getElementById('btn-save-releve');
-  btn.disabled = true;
-  btn.innerText = 'Compression & Enregistrement...';
-
-  const mode = document.querySelector('input[name="mode_val"]:checked').value;
-  let valBrute = '';
-  let statut = 'C';
-
+  const c = state.selectedChambre, tech = state.zoneTechs[`${state.selectedZone.id}_${state.activeRonde}`];
+  if (!tech) return alert('Choisissez le technicien');
+  if (!state.photoFile) return alert('La photo est obligatoire');
+  const btn = document.getElementById('btn-save'); btn.disabled = true; btn.innerText = 'Enregistrement...';
+  const mode = document.querySelector('input[name="m_val"]:checked').value;
+  let val = '', st = 'C';
   if (mode === 'TEMP') {
-    const t = parseFloat(document.getElementById('input-temp').value);
-    if (isNaN(t)) { btn.disabled = false; btn.innerText = 'Enregistrer le contrôle / حفظ'; return alert('Saisissez une température valide.'); }
-    valBrute = t.toString();
-    statut = (t >= c.temp_min && t <= c.temp_max) ? 'C' : 'NC';
-  } else if (mode === 'dEF') {
-    valBrute = 'dEF';
-    statut = 'C';
-  } else {
-    valBrute = 'OFF';
-    statut = 'NC';
-  }
-
-  const givre = document.querySelector('input[name="givre"]:checked').value;
-  const eclairage = document.querySelector('input[name="eclairage"]:checked').value;
-  if (givre === 'Oui' || eclairage === 'N/OK') statut = 'NC';
-
-  const remarque = document.getElementById('input-remarque').value.trim();
-  const rondeLabel = state.activeRonde === 'T1' ? 'T1 (1ère ronde)' : 'T2 (2ème ronde)';
-  const photoBase64 = await compressPhoto(state.photoFile, c.nom, rondeLabel);
-
-  const payload = {
-    chambre_id: c.id,
-    date_releve: new Date().toISOString().split('T')[0],
-    heure_releve: new Date().toTimeString().split(' ')[0],
-    ronde: state.activeRonde,
-    technicien_nom: tech,
-    valeur_brute: valBrute,
-    statut: statut,
-    presence_givre: givre,
+    const t = parseFloat(document.getElementById('in-temp').value);
+    if (isNaN(t)) { btn.disabled = false; btn.innerText = 'Enregistrer / حفظ'; return alert('Température invalide'); }
+    val = t.toString(); st = (t >= c.temp_min && t <= c.temp_max) ? 'C' : 'NC';
+  } else if (mode === 'dEF') { val = 'dEF'; st = 'C'; } else { val = 'OFF'; st = 'NC'; }
