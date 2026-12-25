@@ -2,302 +2,308 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#e8f1ed">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suivi Frigorifique</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f6faf8;color:#1e293b;padding-bottom:70px}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #d1fae5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.h-left{display:flex;align-items:center;gap:10px}
-.btn-back{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
-.h-title{font-weight:700;font-size:16px;color:#022c22}
-.h-sub{font-size:11px;color:#047857;font-weight:600}
-.h-right{display:flex;align-items:center;gap:6px}
-.badge{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
-.b-on{background:#d1fae5;color:#065f46}
-.b-off{background:#fef3c7;color:#92400e}
-.b-sync{background:#fde68a;color:#92400e;border:1px solid #f59e0b;cursor:pointer}
-.b-role{background:#f8fafc;border:1px solid #cbd5e1;color:#334155;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.b-adm{background:#d1fae5;border:1px solid #34d399;color:#064e3b}
-main{max-width:720px;margin:0 auto;padding:16px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.grid-2{grid-template-columns:1fr}}
-.card{background:#e8f1ed;border:1px solid #cde0d7;border-radius:16px;padding:22px 16px;text-align:center;cursor:pointer}
-.card-ico{font-size:28px;margin-bottom:6px;display:block}
-.card-t{font-weight:700;font-size:16px;color:#022c22;display:block}
-.card-s{font-size:12px;color:#047857;margin-top:3px;display:block}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f6faf8;color:#1e293b;padding-bottom:65px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d1fae5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.hl{display:flex;align-items:center;gap:10px}
+.bbk{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:6px 12px;border-radius:8px;font-weight:700}
+.ht{font-weight:700;font-size:16px;color:#022c22}
+.hs{font-size:11px;color:#047857;font-weight:600}
+.hr{display:flex;align-items:center;gap:6px}
+.bdg{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.on{background:#d1fae5;color:#065f46}
+.off{background:#fef3c7;color:#92400e}
+.snc{background:#fde68a;color:#92400e;border:1px solid #f59e0b}
+.rol{background:#f8fafc;border:1px solid #cbd5e1;color:#334155;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.adm{background:#d1fae5;border-color:#34d399;color:#064e3b}
+main{max-width:700px;margin:0 auto;padding:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.crd{background:#e8f1ed;border:1px solid #cde0d7;border-radius:16px;padding:22px 16px;text-align:center}
+.ico{font-size:28px;margin-bottom:6px;display:block}
+.ct{font-weight:700;font-size:16px;color:#022c22;display:block}
+.cs{font-size:12px;color:#047857;margin-top:3px;display:block}
 .box{background:#fff;border:1px solid #cde0d7;border-radius:16px;padding:16px;margin-bottom:14px}
-.row-item{background:#e8f1ed;border:1px solid #cde0d7;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
-.btn-green{background:#047857;color:#fff}
-.btn-red{background:#dc2626;color:#fff}
-.btn-dark{background:#1e293b;color:#fff}
-.btn-sm{padding:8px 12px;font-size:12px;border-radius:8px;border:1px solid #cde0d7;background:#ecfdf5;color:#065f46;font-weight:700;cursor:pointer}
-.btn-tab-on{background:#047857;color:#fff;border-color:#047857}
+.row{background:#e8f1ed;border:1px solid #cde0d7;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:700;font-size:14px}
+.bg{background:#047857;color:#fff}
+.br{background:#dc2626;color:#fff}
+.bd{background:#1e293b;color:#fff}
+.bsm{padding:8px 12px;font-size:12px;border-radius:8px;border:1px solid #cde0d7;background:#ecfdf5;color:#065f46;font-weight:700}
+.ton{background:#047857;color:#fff;border-color:#047857}
 input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-top:4px;background:#fff}
 label{display:block;font-size:12px;font-weight:700;color:#334155;margin-top:10px}
-.radio-grp{display:flex;gap:8px;margin-top:6px}
-.radio-grp label{flex:1;margin:0;padding:10px 6px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;background:#f8fafc;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
-.radio-grp input{width:auto;margin:0}
+.rg{display:flex;gap:8px;margin-top:6px}
+.rg label{flex:1;margin:0;padding:10px 6px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;background:#f8fafc;display:flex;justify-content:center;gap:4px}
+.rg input{width:auto;margin:0}
 .tag{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
-.tag-pos{background:#e0f2fe;color:#075985}
-.tag-neg{background:#e0e7ff;color:#3730a3}
-.tag-c{background:#d1fae5;color:#065f46}
-.tag-nc{background:#fee2e2;color:#991b1b}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:11px;border-radius:10px;overflow:hidden}
+.tp{background:#e0f2fe;color:#075985}
+.tn{background:#e0e7ff;color:#3730a3}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:11px}
 th{background:#065f46;color:#fff;padding:8px;text-align:left}
 td{padding:8px;border-bottom:1px solid #e2e8f0}
-footer{position:fixed;bottom:0;inset-x:0;background:#fff;border-top:1px solid #d1fae5;padding:10px 16px;display:flex;justify-content:space-between;font-size:12px;z-index:30}
-.hidden{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d1fae5;padding:10px 16px;display:flex;justify-content:space-between;font-size:12px}
+.hid{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <div class="h-left">
-    <button id="btn-back" class="btn-back hidden" onclick="goHome()">←</button>
-    <div><div class="h-title">Suivi Frigorifique</div><div class="h-sub">تتبع الغرف الباردة</div></div>
+  <div class="hl">
+    <button id="bbk" class="bbk hid" onclick="goH()">←</button>
+    <div><div class="ht">Suivi Frigorifique</div><div class="hs">تتبع الغرف الباردة</div></div>
   </div>
-  <div class="h-right">
-    <span id="net-badge" class="badge b-on">● En ligne</span>
-    <button id="sync-btn" class="badge b-sync hidden" onclick="syncOfflineQueue()">⏳ <span id="queue-count">0</span></button>
-    <button id="role-btn" class="b-role" onclick="toggleAdmin()">👤 Tech</button>
+  <div class="hr">
+    <span id="nb" class="bdg on">● En ligne</span>
+    <button id="sb" class="bdg snc hid" onclick="syncQ()">⏳ <span id="qc">0</span></button>
+    <button id="rb" class="rol" onclick="togAdm()">👤 Tech</button>
   </div>
 </header>
 <main id="app"></main>
-<footer>
-  <div style="color:#047857;font-weight:700">● Suivi en temps réel</div>
-  <div id="progress-text" style="font-weight:700;color:#475569">R1-ER-022</div>
-</footer>
+<footer><div style="color:#047857;font-weight:700">● Suivi en temps réel</div><div id="pt" style="font-weight:700;color:#475569">R1-ER-022</div></footer>
 <script>
-const SB_URL = 'https://supabase.co';
-const SB_KEY = 'sb_publishable_Wv8roLrweFc7_XVWpovXWQ_WsNc8Y0C';
-const H = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
-async function sbGet(p) { const r = await fetch(`${SB_URL}/rest/v1/${p}`, { headers: H }); return r.json(); }
-async function sbPost(t, b, u = false) {
-  const hd = { ...H, 'Prefer': u ? 'resolution=merge-duplicates,return=representation' : 'return=representation' };
-  const url = u ? `${SB_URL}/rest/v1/${t}?on_conflict=chambre_id,date_releve,ronde` : `${SB_URL}/rest/v1/${t}`;
-  const r = await fetch(url, { method: 'POST', headers: hd, body: JSON.stringify(b) });
-  if (!r.ok) throw new Error();
+const URL_SB = 'https://supabase.co';
+const KEY_SB = 'sb_publishable_Wv8roLrweFc7_XVWpovXWQ_WsNc8Y0C';
+const HD = {'apikey':KEY_SB,'Authorization':'Bearer '+KEY_SB,'Content-Type':'application/json'};
+async function sbGet(p) {
+  const r = await fetch(URL_SB + '/rest/v1/' + p, { headers: HD });
   return r.json();
 }
-async function sbDel(t, id) { await fetch(`${SB_URL}/rest/v1/${t}?id=eq.${id}`, { method: 'DELETE', headers: H }); }
-async function sbUpload(fn, bl) {
-  const r = await fetch(`${SB_URL}/storage/v1/object/photos-regulateurs/${fn}`, {
-    method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'image/jpeg' }, body: bl
+async function sbPost(t, b, u) {
+  const h = { ...HD };
+  if (u) h['Prefer'] = 'resolution=merge-duplicates';
+  const q = u ? '?on_conflict=chambre_id,date_releve,ronde' : '';
+  const r = await fetch(URL_SB + '/rest/v1/' + t + q, {
+    method: 'POST', headers: h, body: JSON.stringify(b)
   });
   if (!r.ok) throw new Error();
-  return `${SB_URL}/storage/v1/object/public/photos-regulateurs/${fn}`;
 }
-let state = { view:'home', isAdmin:false, zones:[], chambres:[], techniciens:[], relevesToday:[], pannes:[], selectedZone:null, selectedChambre:null, activeRonde:'T1', zoneTechs:{}, photoFile:null };
-const QUEUE_KEY = 'frigo_queue_v6', CACHE_KEY = 'frigo_cache_v6';
+async function sbUp(fn, bl) {
+  const r = await fetch(URL_SB + '/storage/v1/object/photos-regulateurs/' + fn, {
+    method: 'POST',
+    headers: { 'apikey': KEY_SB, 'Authorization': 'Bearer ' + KEY_SB, 'Content-Type': 'image/jpeg' },
+    body: bl
+  });
+  if (!r.ok) throw new Error();
+  return URL_SB + '/storage/v1/object/public/photos-regulateurs/' + fn;
+}
+
+let st = { v: 'home', adm: false, z: [], c: [], t: [], r: [], sz: null, sc: null, rnd: 'T1', zt: {}, ph: null };
+const QK = 'fq_v8', CK = 'fc_v8';
 
 async function init() {
-  updateNet();
-  window.addEventListener('online', () => { updateNet(); syncOfflineQueue(); });
-  window.addEventListener('offline', updateNet);
-  const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
-  if (cache.zones) { state.zones = cache.zones; state.chambres = cache.chambres || []; state.techniciens = cache.techniciens || []; state.relevesToday = cache.relevesToday || []; }
-  render(); await loadData(); render();
+  upNet();
+  window.addEventListener('online', () => { upNet(); syncQ(); });
+  window.addEventListener('offline', upNet);
+  const ca = JSON.parse(localStorage.getItem(CK) || '{}');
+  if (ca.z) { st.z = ca.z; st.c = ca.c || []; st.t = ca.t || []; st.r = ca.r || []; }
+  render();
+  await loadData();
+  render();
 }
 
-function updateNet() {
-  const b = document.getElementById('net-badge'), q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'), sb = document.getElementById('sync-btn');
-  if (navigator.onLine) { b.className = 'badge b-on'; b.innerText = '● En ligne'; } else { b.className = 'badge b-off'; b.innerText = '● Hors ligne'; }
-  if (q.length > 0) { sb.classList.remove('hidden'); document.getElementById('queue-count').innerText = q.length; } else sb.classList.add('hidden');
+function upNet() {
+  const b = document.getElementById('nb'), q = JSON.parse(localStorage.getItem(QK) || '[]'), s = document.getElementById('sb');
+  b.className = navigator.onLine ? 'bdg on' : 'bdg off';
+  b.innerText = navigator.onLine ? '● En ligne' : '● Hors ligne';
+  if (q.length > 0) { s.classList.remove('hid'); document.getElementById('qc').innerText = q.length; }
+  else s.classList.add('hid');
 }
 
 async function loadData() {
   if (!navigator.onLine) return;
-  const today = new Date().toISOString().split('T')[0];
+  const td = new Date().toISOString().split('T')[0];
   try {
-    const [z, c, t, r, p] = await Promise.all([
-      sbGet('zones?actif=eq.true&order=nom'), sbGet('chambres_froides?actif=eq.true&order=nom'),
-      sbGet('techniciens?actif=eq.true&order=nom_complet'), sbGet(`releves?date_releve=eq.${today}`),
-      sbGet('pannes?select=*,chambres_froides(nom,zones(nom))&order=created_at.desc&limit=25')
+    const [z, c, t, r] = await Promise.all([
+      sbGet('zones?actif=eq.true&order=nom'),
+      sbGet('chambres_froides?actif=eq.true&order=nom'),
+      sbGet('techniciens?actif=eq.true&order=nom_complet'),
+      sbGet('releves?date_releve=eq.' + td)
     ]);
-    state.zones = z || []; state.chambres = c || []; state.techniciens = t || []; state.relevesToday = r || []; state.pannes = p || [];
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ zones: state.zones, chambres: state.chambres, techniciens: state.techniciens, relevesToday: state.relevesToday }));
+    st.z = z || []; st.c = c || []; st.t = t || []; st.r = r || [];
+    localStorage.setItem(CK, JSON.stringify({ z: st.z, c: st.c, t: st.t, r: st.r }));
   } catch (e) {}
 }
-
-function nav(v) { state.view = v; document.getElementById('btn-back').classList.toggle('hidden', v === 'home'); render(); }
-function goHome() { if (state.view === 'fiche') nav('zone_detail'); else if (state.view === 'zone_detail') nav('zones'); else nav('home'); }
-
-function toggleAdmin() {
-  const btn = document.getElementById('role-btn');
-  if (state.isAdmin) { state.isAdmin = false; btn.innerText = '👤 Tech'; btn.className = 'b-role'; if (state.view === 'admin') nav('home'); else render(); }
-  else { const pin = prompt('Code PIN Admin (1234) :'); if (pin === '1234') { state.isAdmin = true; btn.innerText = '🛡️ Admin'; btn.className = 'b-role b-adm'; render(); } else if (pin !== null) alert('Code incorrect'); }
+function nav(v) { st.v = v; document.getElementById('bbk').classList.toggle('hid', v === 'home'); render(); }
+function goH() { if (st.v === 'fiche') nav('zd'); else if (st.v === 'zd') nav('zones'); else nav('home'); }
+function togAdm() {
+  const b = document.getElementById('rb');
+  if (st.adm) { st.adm = false; b.innerText = '👤 Tech'; b.className = 'rol'; if (st.v === 'adm') nav('home'); else render(); }
+  else {
+    const p = prompt('Code PIN Admin (1234) :');
+    if (p === '1234') { st.adm = true; b.innerText = '🛡️ Admin'; b.className = 'rol adm'; render(); }
+    else if (p !== null) alert('Code incorrect');
+  }
 }
 
-function compressImg(file, title, ronde) {
+function compImg(file, title, rnd) {
   return new Promise(res => {
     const img = new Image(); img.src = URL.createObjectURL(file);
     img.onload = () => {
-      const c = document.createElement('canvas'), w = 800, s = w / img.width; c.width = w; c.height = img.height * s;
+      const c = document.createElement('canvas'), w = 800, s = w / img.width;
+      c.width = w; c.height = img.height * s;
       const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
-      const d = new Date(), txt = `${title} | ${ronde} | ${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;
-      ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(0, c.height - 32, c.width, 32);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(txt, 10, c.height - 11);
+      const d = new Date(), txt = title + ' | ' + rnd + ' | ' + d.toLocaleDateString('fr-FR');
+      ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(0, c.height - 30, c.width, 30);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(txt, 10, c.height - 10);
       const b64 = c.toDataURL('image/jpeg', 0.6); URL.revokeObjectURL(img.src); res(b64);
     };
   });
 }
 
-function b64ToBlob(b64) {
+function b64Blob(b64) {
   const raw = atob(b64.split(',')[1]), arr = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
   return new Blob([arr], { type: 'image/jpeg' });
 }
 
-async function saveReleve(e) {
+async function saveRel(e) {
   e.preventDefault();
-  const c = state.selectedChambre, tech = state.zoneTechs[`${state.selectedZone.id}_${state.activeRonde}`];
-  if (!tech) return alert('Choisissez le technicien');
-  if (!state.photoFile) return alert('La photo est obligatoire');
-  const btn = document.getElementById('btn-save'); btn.disabled = true; btn.innerText = 'Enregistrement...';
-  const mode = document.querySelector('input[name="m_val"]:checked').value;
-  let val = '', st = 'C';
-  if (mode === 'TEMP') {
-    const t = parseFloat(document.getElementById('in-temp').value);
-    if (isNaN(t)) { btn.disabled = false; btn.innerText = 'Enregistrer / حفظ'; return alert('Température invalide'); }
-    val = t.toString(); st = (t >= c.temp_min && t <= c.temp_max) ? 'C' : 'NC';
-  } else if (mode === 'dEF') { val = 'dEF'; st = 'C'; } else { val = 'OFF'; st = 'NC'; }
-  const givre = document.querySelector('input[name="givre"]:checked').value, ecl = document.querySelector('input[name="ecl"]:checked').value;
-  if (givre === 'Oui' || ecl === 'N/OK') st = 'NC';
-  const rem = document.getElementById('in-rem').value.trim(), rLabel = state.activeRonde === 'T1' ? 'T1 (1ère ronde)' : 'T2 (2ème ronde)';
-  const b64 = await compressImg(state.photoFile, c.nom, rLabel);
-  const item = { chambre_id: c.id, date_releve: new Date().toISOString().split('T')[0], heure_releve: new Date().toTimeString().split(' ')[0], ronde: state.activeRonde, technicien_nom: tech, valeur_brute: val, statut: st, presence_givre: givre, presence_eclairage: ecl, remarque: rem, b64 };
+  const c = st.sc, tc = st.zt[st.sz.id + '_' + st.rnd];
+  if (!tc) return alert('Choisissez le technicien');
+  if (!st.ph) return alert('Photo obligatoire');
+  const btn = document.getElementById('bsv'); btn.disabled = true; btn.innerText = 'Enregistrement...';
+  const md = document.querySelector('input[name="mv"]:checked').value;
+  let val = '', stat = 'C';
+  if (md === 'TEMP') {
+    const t = parseFloat(document.getElementById('itp').value);
+    if (isNaN(t)) { btn.disabled = false; btn.innerText = 'Enregistrer'; return alert('Température invalide'); }
+    val = t.toString(); stat = (t >= c.temp_min && t <= c.temp_max) ? 'C' : 'NC';
+  } else if (md === 'dEF') { val = 'dEF'; stat = 'C'; } else { val = 'OFF'; stat = 'NC'; }
+  const gv = document.querySelector('input[name="gv"]:checked').value;
+  const ec = document.querySelector('input[name="ec"]:checked').value;
+  if (gv === 'Oui' || ec === 'N/OK') stat = 'NC';
+  const rm = document.getElementById('irm').value.trim();
+  const b64 = await compImg(st.ph, c.nom, st.rnd);
+  const it = {
+    chambre_id: c.id, date_releve: new Date().toISOString().split('T')[0],
+    heure_releve: new Date().toTimeString().split(' ')[0], ronde: st.rnd,
+    technicien_nom: tc, valeur_brute: val, statut: stat,
+    presence_givre: gv, presence_eclairage: ec, remarque: rm, b64: b64
+  };
   if (navigator.onLine) {
-    try { await uploadItem(item, false); alert('✅ Enregistré avec succès !'); await loadData(); nav('zone_detail'); }
-    catch (err) { addQueue(item); alert('⚠️ Sauvegardé Hors-ligne'); nav('zone_detail'); }
-  } else { addQueue(item); alert('📴 Hors-ligne : Sauvegardé sur le téléphone'); nav('zone_detail'); }
+    try { await upIt(it, false); alert('✅ Enregistré !'); await loadData(); nav('zd'); }
+    catch (er) { addQ(it); alert('⚠️ Sauvegardé Hors-ligne'); nav('zd'); }
+  } else { addQ(it); alert('📴 Hors-ligne : Sauvegardé'); nav('zd'); }
 }
 
-function addQueue(item) { const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); q.push(item); localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); state.relevesToday.push({ ...item, photo_url: item.b64 }); updateNet(); }
-async function uploadItem(item, offline) {
-  const pubUrl = await sbUpload(`${item.date_releve}_${item.chambre_id}_${item.ronde}_${Date.now()}.jpg`, b64ToBlob(item.b64));
-  await sbPost('releves', [{ chambre_id: item.chambre_id, date_releve: item.date_releve, heure_releve: item.heure_releve, ronde: item.ronde, technicien_nom: item.technicien_nom, valeur_brute: item.valeur_brute, statut: item.statut, presence_givre: item.presence_givre, presence_eclairage: item.presence_eclairage, remarque: item.remarque, photo_url: pubUrl, synced_from_offline: offline }], true);
+function addQ(it) {
+  const q = JSON.parse(localStorage.getItem(QK) || '[]'); q.push(it);
+  localStorage.setItem(QK, JSON.stringify(q)); st.r.push({ ...it, photo_url: it.b64 }); upNet();
 }
-async function syncOfflineQueue() {
-  if (!navigator.onLine) return alert('Toujours hors ligne');
-  const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); if (!q.length) return;
-  const rem = []; for (const it of q) { try { await uploadItem(it, true); } catch (e) { rem.push(it); } }
-  localStorage.setItem(QUEUE_KEY, JSON.stringify(rem)); updateNet();
-  if (!rem.length) { await loadData(); render(); alert('✅ Synchronisation terminée !'); }
+async function upIt(it, off) {
+  const fn = it.date_releve + '_' + it.chambre_id + '_' + it.ronde + '_' + Date.now() + '.jpg';
+  const url = await sbUp(fn, b64Blob(it.b64));
+  await sbPost('releves', [{
+    chambre_id: it.chambre_id, date_releve: it.date_releve, heure_releve: it.heure_releve,
+    ronde: it.ronde, technicien_nom: it.technicien_nom, valeur_brute: it.valeur_brute,
+    statut: it.statut, presence_givre: it.presence_givre, presence_eclairage: it.presence_eclairage,
+    remarque: it.remarque, photo_url: url, synced_from_offline: off
+  }], true);
+}
+async function syncQ() {
+  if (!navigator.onLine) return alert('Hors ligne');
+  const q = JSON.parse(localStorage.getItem(QK) || '[]'); if (!q.length) return;
+  const rem = []; for (const it of q) { try { await upIt(it, true); } catch (e) { rem.push(it); } }
+  localStorage.setItem(QK, JSON.stringify(rem)); upNet();
+  if (!rem.length) { await loadData(); render(); alert('✅ Synchronisé'); }
 }
 function render() {
   const app = document.getElementById('app');
-  const done = new Set(state.relevesToday.map(r => `${r.chambre_id}_${r.ronde}`)).size;
-  document.getElementById('progress-text').innerText = `Aujourd'hui : ${done} / ${state.chambres.length * 2}`;
-  if (state.view === 'home') {
-    app.innerHTML = `<div class="grid-2">
-      <div class="card" onclick="nav('zones')"><span class="card-ico">🌡️</span><span class="card-t">Prises de mesures</span><span class="card-s">تسجيل الحرارة والجولات</span></div>
-      <div class="card" onclick="nav('zones')"><span class="card-ico">🏢</span><span class="card-t">Accès par Zones</span><span class="card-s">المناطق (${state.zones.length})</span></div>
-      <div class="card" onclick="nav('pannes')"><span class="card-ico">🛠️</span><span class="card-t">Gestion des pannes</span><span class="card-s">تسجيل الأعطال</span></div>
-      <div class="card" onclick="nav('rapport')"><span class="card-ico">📊</span><span class="card-t">Historique & Rapports</span><span class="card-s">التقارير وتحميل الجدول</span></div>
-    </div>${state.isAdmin ? `<button class="btn btn-green" style="margin-top:12px" onclick="nav('admin')">⚙️ Administration (Zones, Chambres, Seuils, Techs)</button>` : ''}`;
-  } else if (state.view === 'zones') {
-    app.innerHTML = `<h3 style="margin-bottom:12px;color:#022c22">Sélectionnez une Zone / اختر المنطقة</h3>` + state.zones.map(z => {
-      const cnt = state.chambres.filter(c => c.zone_id === z.id).length;
-      return `<div class="row-item" onclick="openZone('${z.id}')"><div><b>${z.nom}</b><div style="font-size:12px;color:#047857">${cnt} chambres froides</div></div><b>→</b></div>`;
-    }).join('');
-  } else if (state.view === 'zone_detail') {
-    const z = state.selectedZone, list = state.chambres.filter(c => c.zone_id === z.id), curT = state.zoneTechs[`${z.id}_${state.activeRonde}`] || '';
-    app.innerHTML = `<div class="box"><h3 style="color:#022c22">${z.nom}</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-        <button class="btn-sm ${state.activeRonde==='T1'?'btn-tab-on':''}" onclick="setRonde('T1')">T1 (1ère ronde)</button>
-        <button class="btn-sm ${state.activeRonde==='T2'?'btn-tab-on':''}" onclick="setRonde('T2')">T2 (2ème ronde)</button>
-      </div>
-      <label>Technicien (${state.activeRonde==='T1'?'1ère ronde':'2ème ronde'}) :</label>
-      <select onchange="state.zoneTechs['${z.id}_${state.activeRonde}']=this.value">
-        <option value="">-- Choisir le technicien --</option>
-        ${state.techniciens.map(t => `<option value="${t.nom_complet}" ${curT===t.nom_complet?'selected':''}>${t.nom_complet}</option>`).join('')}
-      </select></div>` + list.map(c => {
-      const r1 = state.relevesToday.find(r => r.chambre_id === c.id && r.ronde === 'T1'), r2 = state.relevesToday.find(r => r.chambre_id === c.id && r.ronde === 'T2');
-      return `<div class="row-item" onclick="openFiche('${c.id}')"><div>
-        <span class="tag ${c.type==='Positive'?'tag-pos':'tag-neg'}">${c.type}</span> <b>${c.nom}</b>
-        <div style="font-size:11px;color:#475569;margin-top:4px">Seuil : ${c.temp_min}° à ${c.temp_max}°C</div>
-        <div style="font-size:11px;margin-top:4px">
-          <span style="color:${r1?(r1.statut==='C'?'#047857':'#dc2626'):'#94a3b8'};font-weight:700">T1: ${r1?r1.valeur_brute+' ('+r1.technicien_nom+')':'À faire'}</span> |
-          <span style="color:${r2?(r2.statut==='C'?'#047857':'#dc2626'):'#94a3b8'};font-weight:700">T2: ${r2?r2.valeur_brute+' ('+r2.technicien_nom+')':'À faire'}</span>
-        </div></div><span class="btn-sm" style="background:#fff">Ouvrir</span></div>`;
-    }).join('');
-  } else if (state.view === 'fiche') {
-    const c = state.selectedChambre, tech = state.zoneTechs[`${state.selectedZone.id}_${state.activeRonde}`]; state.photoFile = null;
-    app.innerHTML = `<form class="box" onsubmit="saveReleve(event)">
-      <div style="font-size:11px;color:#047857;font-weight:700">${state.selectedZone.nom} • ${state.activeRonde==='T1'?'T1 (1ère ronde)':'T2 (2ème ronde)'}</div>
-      <h3 style="margin:4px 0">${c.nom}</h3>
-      <div style="font-size:12px;color:#64748b">Seuil : ${c.temp_min}°C à ${c.temp_max}°C | Tech : <b>${tech}</b></div>
-      <label>1. Type de relevé</label>
-      <div class="radio-grp">
-        <label><input type="radio" name="m_val" value="TEMP" checked onchange="document.getElementById('t-box').style.display='block'"> Température</label>
-        <label><input type="radio" name="m_val" value="dEF" onchange="document.getElementById('t-box').style.display='none'"> dEF</label>
-        <label><input type="radio" name="m_val" value="OFF" onchange="document.getElementById('t-box').style.display='none'"> OFF</label>
-      </div>
-      <div id="t-box"><label>Température affichée (°C)</label><input id="in-temp" type="number" step="0.1" placeholder="Ex: 3.5 ou -18.2"></div>
-      <label>2. Photo de l'afficheur (Obligatoire) *</label>
-      <input type="file" accept="image/*" capture="environment" onchange="state.photoFile=this.files[0];document.getElementById('p-ok').innerText='✅ Photo prête'">
-      <div id="p-ok" style="font-size:11px;color:#047857;font-weight:700;margin-top:4px"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div><label>Présence givre</label><div class="radio-grp"><label><input type="radio" name="givre" value="Non" checked> Non</label><label><input type="radio" name="givre" value="Oui"> Oui</label></div></div>
-        <div><label>Éclairage</label><div class="radio-grp"><label><input type="radio" name="ecl" value="OK" checked> OK</label><label><input type="radio" name="ecl" value="N/OK"> N/OK</label></div></div>
-      </div>
-      <label>Remarque</label>
-      <select onchange="if(this.value)document.getElementById('in-rem').value=this.value">
-        <option value="">-- Remarque rapide --</option><option value="RAS">RAS</option><option value="Porte Ouvert">Porte Ouvert</option>
-        <option value="Thermostat à l'arrêt">Thermostat à l'arrêt</option><option value="Givre évaporateur">Givre évaporateur</option>
-      </select>
-      <input id="in-rem" type="text" placeholder="Saisir une remarque...">
-      <button id="btn-save" type="submit" class="btn btn-green" style="margin-top:16px">Enregistrer le contrôle / حفظ</button>
-    </form>`;
-  } else if (state.view === 'rapport') renderRapport();
-  else if (state.view === 'pannes') renderPannes();
-  else if (state.view === 'admin') renderAdmin();
+  const dn = new Set(st.r.map(x => x.chambre_id + '_' + x.ronde)).size;
+  document.getElementById('pt').innerText = 'Aujourd’hui : ' + dn + ' / ' + (st.c.length * 2);
+  if (st.v === 'home') {
+    app.innerHTML = '<div class="g2">' +
+      '<div class="crd" onclick="nav(\'zones\')"><span class="ico">🌡️</span><span class="ct">Prises de mesures</span><span class="cs">تسجيل الحرارة</span></div>' +
+      '<div class="crd" onclick="nav(\'zones\')"><span class="ico">🏢</span><span class="ct">Accès par Zones</span><span class="cs">المناطق (' + st.z.length + ')</span></div>' +
+      '<div class="crd" onclick="nav(\'pan\')"><span class="ico">🛠️</span><span class="ct">Gestion des pannes</span><span class="cs">الأعطال</span></div>' +
+      '<div class="crd" onclick="nav(\'rep\')"><span class="ico">📊</span><span class="ct">Rapports & Excel</span><span class="cs">التقارير</span></div></div>' +
+      (st.adm ? '<button class="btn bg" style="margin-top:12px" onclick="nav(\'adm\')">⚙️ Administration</button>' : '');
+  } else if (st.v === 'zones') {
+    app.innerHTML = '<h3 style="margin-bottom:12px">Zones / المناطق</h3>' +
+      st.z.map(z => {
+        const n = st.c.filter(c => c.zone_id === z.id).length;
+        return '<div class="row" onclick="opZ(\'' + z.id + '\')"><div><b>' + z.nom + '</b><div style="font-size:12px;color:#047857">' + n + ' chambres</div></div><b>→</b></div>';
+      }).join('');
+  } else if (st.v === 'zd') {
+    const z = st.sz, ls = st.c.filter(c => c.zone_id === z.id), ct = st.zt[z.id + '_' + st.rnd] || '';
+    app.innerHTML = '<div class="box"><h3>' + z.nom + '</h3>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
+      '<button class="bsm ' + (st.rnd === 'T1' ? 'ton' : '') + '" onclick="setR(\'T1\')">T1 (1ère ronde)</button>' +
+      '<button class="bsm ' + (st.rnd === 'T2' ? 'ton' : '') + '" onclick="setR(\'T2\')">T2 (2ème ronde)</button></div>' +
+      '<label>Technicien (' + st.rnd + ') :</label><select onchange="st.zt[\'' + z.id + '_' + st.rnd + '\']=this.value"><option value="">-- Choisir --</option>' +
+      st.t.map(t => '<option value="' + t.nom_complet + '" ' + (ct === t.nom_complet ? 'selected' : '') + '>' + t.nom_complet + '</option>').join('') + '</select></div>' +
+      ls.map(c => {
+        const r1 = st.r.find(r => r.chambre_id === c.id && r.ronde === 'T1'), r2 = st.r.find(r => r.chambre_id === c.id && r.ronde === 'T2');
+        return '<div class="row" onclick="opF(\'' + c.id + '\')"><div><span class="tag ' + (c.type === 'Positive' ? 'tp' : 'tn') + '">' + c.type + '</span> <b>' + c.nom + '</b>' +
+          '<div style="font-size:11px;color:#475569;margin-top:4px">Seuil : ' + c.temp_min + '° à ' + c.temp_max + '°C</div>' +
+          '<div style="font-size:11px;margin-top:4px">T1: <b>' + (r1 ? r1.valeur_brute : 'À faire') + '</b> | T2: <b>' + (r2 ? r2.valeur_brute : 'À faire') + '</b></div></div><span class="bsm">Ouvrir</span></div>';
+      }).join('');
+  } else if (st.v === 'fiche') {
+    const c = st.sc, tc = st.zt[st.sz.id + '_' + st.rnd]; st.ph = null;
+    app.innerHTML = '<form class="box" onsubmit="saveRel(event)"><div style="font-size:11px;color:#047857;font-weight:700">' + st.sz.nom + ' • ' + st.rnd + '</div>' +
+      '<h3>' + c.nom + '</h3><div style="font-size:12px">Seuil : ' + c.temp_min + '° à ' + c.temp_max + '°C | Tech : ' + tc + '</div>' +
+      '<label>Type</label><div class="rg"><label><input type="radio" name="mv" value="TEMP" checked onchange="document.getElementById(\'tb\').style.display=\'block\'"> Temp</label>' +
+      '<label><input type="radio" name="mv" value="dEF" onchange="document.getElementById(\'tb\').style.display=\'none\'"> dEF</label>' +
+      '<label><input type="radio" name="mv" value="OFF" onchange="document.getElementById(\'tb\').style.display=\'none\'"> OFF</label></div>' +
+      '<div id="tb"><label>Température (°C)</label><input id="itp" type="number" step="0.1" placeholder="Ex: 3.5"></div>' +
+      '<label>Photo obligatoire *</label><input type="file" accept="image/*" capture="environment" onchange="st.ph=this.files[0];document.getElementById(\'po\').innerText=\'✅ OK\'">' +
+      '<div id="po" style="font-size:11px;color:#047857;font-weight:700"></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>Givre</label><div class="rg"><label><input type="radio" name="gv" value="Non" checked> Non</label><label><input type="radio" name="gv" value="Oui"> Oui</label></div></div>' +
+      '<div><label>Éclairage</label><div class="rg"><label><input type="radio" name="ec" value="OK" checked> OK</label><label><input type="radio" name="ec" value="N/OK"> N/OK</label></div></div></div>' +
+      '<label>Remarque</label><input id="irm" type="text" placeholder="RAS, Porte ouverte..."><button id="bsv" type="submit" class="btn bg" style="margin-top:14px">Enregistrer / حفظ</button></form>';
+  } else if (st.v === 'rep') rRep();
+  else if (st.v === 'pan') rPan();
+  else if (st.v === 'adm') rAdm();
 }
 
-function openZone(id) { state.selectedZone = state.zones.find(z => z.id === id); nav('zone_detail'); }
-function setRonde(r) { state.activeRonde = r; render(); }
-function openFiche(id) { if (!state.zoneTechs[`${state.selectedZone.id}_${state.activeRonde}`]) return alert('⚠️ Choisissez d’abord le technicien en haut'); state.selectedChambre = state.chambres.find(c => c.id === id); nav('fiche'); }
+function opZ(id) { st.sz = st.z.find(z => z.id === id); nav('zd'); }
+function setR(r) { st.rnd = r; render(); }
+function opF(id) { if (!st.zt[st.sz.id + '_' + st.rnd]) return alert('Choisissez le technicien'); st.sc = st.c.find(c => c.id === id); nav('fiche'); }
 
-let repData = [];
-async function renderRapport() {
+let rd = [];
+async function rRep() {
   const t = new Date().toISOString().split('T')[0];
-  document.getElementById('app').innerHTML = `<div class="box"><h3>Rapports / التقارير</h3>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>Du :</label><input id="r-s" type="date" value="${t}"></div><div><label>Au :</label><input id="r-e" type="date" value="${t}"></div></div>
-    <div style="display:flex;gap:6px;margin-top:10px"><button class="btn-sm" style="flex:1" onclick="qRange(0)">Jour</button><button class="btn-sm" style="flex:1" onclick="qRange(7)">Semaine</button><button class="btn-sm" style="flex:1" onclick="qRange(30)">Mois</button></div>
-    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" onclick="loadRep()">👁️ Afficher</button><button class="btn btn-dark" onclick="exportCSV()">📥 Excel (CSV)</button></div>
-  </div><div id="rep-box" style="overflow-x:auto"></div>`;
-  loadRep();
+  document.getElementById('app').innerHTML = '<div class="box"><h3>Rapports</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+    '<div><label>Du :</label><input id="rs" type="date" value="' + t + '"></div><div><label>Au :</label><input id="re" type="date" value="' + t + '"></div></div>' +
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn bg" onclick="ldRep()">Afficher</button><button class="btn bd" onclick="exCSV()">Excel (CSV)</button></div></div><div id="rbx" style="overflow-x:auto"></div>';
+  ldRep();
 }
-
-function qRange(d) { const e = new Date(), s = new Date(); s.setDate(e.getDate() - d); document.getElementById('r-s').value = s.toISOString().split('T')[0]; document.getElementById('r-e').value = e.toISOString().split('T')[0]; loadRep(); }
-
-async function loadRep() {
-  const s = document.getElementById('r-s').value, e = document.getElementById('r-e').value, box = document.getElementById('rep-box');
-  box.innerHTML = 'Chargement...';
-  const data = await sbGet(`releves?select=*,chambres_froides(nom,zones(nom))&date_releve=gte.${s}&date_releve=lte.${e}&order=date_releve.desc`);
-  repData = data || [];
-  if (!repData.length) { box.innerHTML = '<div class="box">Aucun relevé.</div>'; return; }
-  box.innerHTML = `<table><thead><tr><th>Date</th><th>Zone</th><th>Chambre</th><th>Ronde</th><th>Temp</th><th>C/NC</th><th>Givre</th><th>Écl</th><th>Tech</th><th>Rem</th><th>Photo</th>${state.isAdmin?'<th>Suppr</th>':''}</tr></thead><tbody>` + repData.map(r => `<tr>
-    <td style="white-space:nowrap">${r.date_releve}</td><td>${r.chambres_froides?.zones?.nom||''}</td><td>${r.chambres_froides?.nom||''}</td>
-    <td><b>${r.ronde}</b></td><td><b>${r.valeur_brute}</b></td><td><span class="tag ${r.statut==='C'?'tag-c':'tag-nc'}">${r.statut}</span></td>
-    <td>${r.presence_givre}</td><td>${r.presence_eclairage}</td><td>${r.technicien_nom}</td><td>${r.remarque||'-'}</td>
-    <td><a href="${r.photo_url}" target="_blank" style="color:#047857;font-weight:700">Voir</a></td>
-    ${state.isAdmin?`<td><button onclick="delRep('${r.id}')" style="border:none;background:none;cursor:pointer">🗑️</button></td>`:''}
-  </tr>`).join('') + `</tbody></table>`;
+async function ldRep() {
+  const s = document.getElementById('rs').value, e = document.getElementById('re').value, bx = document.getElementById('rbx');
+  bx.innerHTML = 'Chargement...';
+  rd = await sbGet('releves?select=*,chambres_froides(nom,zones(nom))&date_releve=gte.' + s + '&date_releve=lte.' + e + '&order=date_releve.desc') || [];
+  if (!rd.length) { bx.innerHTML = '<div class="box">Aucun relevé.</div>'; return; }
+  bx.innerHTML = '<table><thead><tr><th>Date</th><th>Zone</th><th>Chambre</th><th>Ronde</th><th>Temp</th><th>Stat</th><th>Tech</th><th>Photo</th></tr></thead><tbody>' +
+    rd.map(r => '<tr><td>' + r.date_releve + '</td><td>' + (r.chambres_froides?.zones?.nom || '') + '</td><td>' + (r.chambres_froides?.nom || '') + '</td><td><b>' + r.ronde + '</b></td><td><b>' + r.valeur_brute + '</b></td><td>' + r.statut + '</td><td>' + r.technicien_nom + '</td><td><a href="' + r.photo_url + '" target="_blank">Voir</a></td></tr>').join('') + '</tbody></table>';
 }
-
-function exportCSV() {
-  if (!repData.length) return alert('Aucune donnée');
+function exCSV() {
+  if (!rd.length) return alert('Vide');
   const h = ['Date','Heure','Zone','Chambre','Ronde','Temp','Statut','Givre','Eclairage','Technicien','Remarque','Photo'];
-async function admC(){
-  const z=document.getElementById('acz').value, n=document.getElementById('acn').value.trim(), t=document.getElementById('act').value, mn=parseFloat(document.getElementById('acmin').value), mx=parseFloat(document.getElementById('acmax').value);
-  if(!n||isNaN(mn)||isNaN(mx)) return alert('Remplir tout');
-  await sbPost('chambres_froides',[{zone_id:z,nom:n,type:t,consigne:`≤ ${mx}`,temp_min:mn,temp_max:mx}]); await loadData();render();alert('✅ Ajouté');
+  const rows = rd.map(r => [r.date_releve,r.heure_releve,r.chambres_froides?.zones?.nom||'',r.chambres_froides?.nom||'',r.ronde,r.valeur_brute,r.statut,r.presence_givre,r.presence_eclairage,r.technicien_nom,r.remarque||'',r.photo_url]);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+[h.join(';'),...rows.map(x=>x.join(';'))].join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download = 'Rapport_Frigo.csv'; a.click();
 }
-async function admT(){ const n=document.getElementById('at').value.trim(); if(n){await sbPost('techniciens',[{nom_complet:n}]);await loadData();render();alert('✅ Ajouté');} }
+function rPan() {
+  document.getElementById('app').innerHTML = '<form class="box" onsubmit="adP(event)"><h3>Signaler une panne</h3><label>Chambre</label><select id="pch" required>' + st.c.map(c => '<option value="' + c.id + '">' + c.nom + '</option>').join('') + '</select><label>Technicien</label><select id="ptc" required>' + st.t.map(t => '<option value="' + t.nom_complet + '">' + t.nom_complet + '</option>').join('') + '</select><label>Description</label><textarea id="pds" required></textarea><button type="submit" class="btn br" style="margin-top:10px">Enregistrer</button></form>';
+}
+async function adP(e) { e.preventDefault(); await sbPost('pannes', [{ chambre_id: document.getElementById('pch').value, technicien_nom: document.getElementById('ptc').value, description: document.getElementById('pds').value }]); alert('✅ Enregistré'); nav('home'); }
+function rAdm() {
+  document.getElementById('app').innerHTML = '<div class="box"><h4>Ajouter Zone</h4><input id="az" placeholder="Nom"><button class="btn bg" style="margin-top:8px" onclick="adZ()">Ajouter</button></div><div class="box"><h4>Ajouter Chambre</h4><select id="acz">' + st.z.map(z => '<option value="' + z.id + '">' + z.nom + '</option>').join('') + '</select><input id="acn" placeholder="Nom"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><select id="act"><option value="Positive">Positive</option><option value="Négative">Négative</option></select><input id="acmin" type="number" step="0.1" placeholder="Min"><input id="acmax" type="number" step="0.1" placeholder="Max"></div><button class="btn bg" style="margin-top:8px" onclick="adC()">Ajouter</button></div><div class="box"><h4>Ajouter Technicien</h4><input id="at" placeholder="Nom"><button class="btn bg" style="margin-top:8px" onclick="adT()">Ajouter</button></div>';
+}
+async function adZ() { const n = document.getElementById('az').value.trim(); if (n) { await sbPost('zones', [{ nom: n }]); await loadData(); render(); alert('✅ OK'); } }
+async function adC() {
+  const z = document.getElementById('acz').value, n = document.getElementById('acn').value.trim(), t = document.getElementById('act').value;
+  const mn = parseFloat(document.getElementById('acmin').value), mx = parseFloat(document.getElementById('acmax').value);
+  const mn = parseFloat(document.getElementById('acmin').value), mx = parseFloat(document.getElementById('acmax').value);
+  if (n && !isNaN(mn) && !isNaN(mx)) { await sbPost('chambres_froides', [{ zone_id: z, nom: n, type: t, consigne: '<=' + mx, temp_min: mn, temp_max: mx }]); await loadData(); render(); alert('✅ OK'); }
+}
+async function adT() { const n = document.getElementById('at').value.trim(); if (n) { await sbPost('techniciens', [{ nom_complet: n }]); await loadData(); render(); alert('✅ OK'); } }
+
 init();
 </script>
 </body>
 </html>
+
